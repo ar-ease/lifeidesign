@@ -40,11 +40,7 @@ export function WaitlistForm() {
   }
 
   return (
-    <div className="animate-fade-up-delay flex w-full max-w-lg flex-col items-center gap-4">
-      <p className="max-w-md text-center font-mono text-xs leading-relaxed tracking-[0.08em] text-neon-dim uppercase sm:text-sm">
-        If you want to join as a beta tester, submit with your mail — we will
-        get back to you.
-      </p>
+    <div className="animate-fade-up-delay flex w-full max-w-lg flex-col items-center gap-3">
       <form
         onSubmit={handleSubmit}
         className="flex w-full max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center"
@@ -58,7 +54,7 @@ export function WaitlistForm() {
           name="email"
           required
           autoComplete="email"
-          placeholder="your email"
+          placeholder="join as a beta tester"
           value={email}
           disabled={status === "loading"}
           onChange={(event) => {
@@ -71,13 +67,13 @@ export function WaitlistForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="neon-button animate-glow-pulse h-12 shrink-0 px-6 font-mono text-sm disabled:cursor-wait disabled:opacity-60"
+          className="neon-button animate-glow-pulse h-12 shrink-0 px-4 font-mono text-xs sm:px-6 sm:text-sm disabled:cursor-wait disabled:opacity-60"
         >
           {status === "loading"
             ? "Sending"
             : status === "sent"
               ? "Sent"
-              : "Submit"}
+              : "Design & Gamify My Life"}
         </button>
       </form>
       {error ? (
