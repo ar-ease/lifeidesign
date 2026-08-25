@@ -75,8 +75,8 @@ body {
 
 .neon-field::placeholder {
   color: var(--neon-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .neon-field:focus {
