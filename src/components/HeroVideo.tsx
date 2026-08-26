@@ -13,27 +13,22 @@ export function HeroVideo() {
     const video = videoRef.current;
     if (!video) return;
 
-    video.muted = muted;
-    const attempt = video.play();
-    if (attempt) {
-      attempt.catch(() => {
-        // Browsers block autoplay with sound; keep the video running muted
-        // until the user explicitly unmutes.
-        video.muted = true;
-        setMuted(true);
-        void video.play().catch(() => {});
-      });
-    }
+    video.defaultMuted = false;
+    video.muted = false;
+    video.volume = 1;
+    void video.play().catch(() => {});
   }, []);
 
   function toggleMute() {
     const video = videoRef.current;
-    const next = !muted;
-    setMuted(next);
     if (!video) return;
 
+    const next = !muted;
     video.muted = next;
+    setMuted(next);
+
     if (!next) {
+      video.volume = 1;
       void video.play().catch(() => {});
     }
   }
@@ -44,9 +39,9 @@ export function HeroVideo() {
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
         autoPlay
-        muted={muted}
         loop
         playsInline
+        preload="auto"
         aria-hidden="true"
       >
         <source src={EPICENTER_VIDEO} type="video/mp4" />
