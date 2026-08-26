@@ -1,22 +1,11 @@
 import Image from "next/image";
+import { HeroVideo } from "@/components/HeroVideo";
 import { WaitlistForm } from "@/components/WaitlistForm";
-
-const EPICENTER_VIDEO =
-  "https://lidbucketnew.s3.ap-south-1.amazonaws.com/toolVideos/Epicenter%20Walk%20through%20(1)%20(1).mp4";
 
 export default function Home() {
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-black">
-      <video
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
-      >
-        <source src={EPICENTER_VIDEO} type="video/mp4" />
-      </video>
+      <HeroVideo />
 
       <div className="pointer-events-none absolute inset-0 bg-black/25" />
 
