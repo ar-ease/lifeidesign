@@ -45,15 +45,15 @@ export function HomeExperience() {
 
       {step === "intro" ? (
         <div className="intro-content absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center">
-          <h1 className="intro-headline max-w-3xl font-mono text-xl tracking-[0.06em] lowercase sm:text-3xl md:text-4xl">
-            design and gamify your life in a weekend
+          <h1 className="intro-headline max-w-none whitespace-nowrap font-mono text-sm tracking-[0.08em] uppercase sm:text-xl md:text-2xl lg:text-3xl">
+            design and gamify your life in a weekend.
           </h1>
           <button
             type="button"
             onClick={handleContinue}
             className="intro-continue mt-8 font-mono text-sm tracking-[0.16em] uppercase"
           >
-            Continue
+            PLAY
           </button>
         </div>
       ) : (
