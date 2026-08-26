@@ -39,6 +39,23 @@ export function WaitlistForm() {
     }
   }
 
+  if (status === "sent") {
+    return (
+      <div
+        className="animate-fade-up-delay flex w-full max-w-3xl flex-col items-center gap-2 text-center"
+        role="status"
+        aria-live="polite"
+      >
+        <p className="font-mono text-sm tracking-[0.08em] text-neon sm:text-base">
+          Thank you for submitting we will get back to you.
+        </p>
+        <p className="font-mono text-xs tracking-[0.12em] text-neon uppercase sm:text-sm">
+          UNFUCK YOUR LIFE, 1 GAME AT A TIME.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="animate-fade-up-delay flex w-full max-w-3xl flex-col items-center gap-3">
       <form
@@ -69,11 +86,7 @@ export function WaitlistForm() {
           disabled={status === "loading"}
           className="neon-button animate-glow-pulse h-12 shrink-0 whitespace-nowrap px-5 font-mono text-xs tracking-wide sm:px-6 sm:text-sm disabled:cursor-wait disabled:opacity-60"
         >
-          {status === "loading"
-            ? "Sending"
-            : status === "sent"
-              ? "Sent"
-              : "Design & Gamify My Life"}
+          {status === "loading" ? "Sending" : "Design & Gamify My Life"}
         </button>
       </form>
       {error ? (
