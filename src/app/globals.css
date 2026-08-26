@@ -83,6 +83,42 @@ body {
   box-shadow: 0 0 16px rgba(0, 255, 0, 0.35);
 }
 
+.neon-field-shell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.35rem 0.35rem 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0.55rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0 18px rgba(0, 255, 0, 0.18);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.neon-field-shell:focus-within {
+  border-color: rgba(0, 255, 0, 0.45);
+  box-shadow: 0 0 22px rgba(0, 255, 0, 0.4);
+}
+
+.neon-field-inline {
+  width: 100%;
+  min-width: 0;
+  height: 2.5rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  outline: none;
+}
+
+.neon-field-inline::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+}
+
 .neon-button {
   background: transparent;
   border: 1px solid var(--neon);
@@ -103,5 +139,83 @@ body {
 }
 
 .neon-button:active {
+  transform: scale(0.98);
+}
+
+.neon-button-inset {
+  height: 2.55rem;
+  padding: 0 1.15rem;
+  border: none;
+  border-radius: 0.4rem;
+  background: var(--neon);
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease;
+}
+
+.neon-button-inset:hover {
+  box-shadow: 0 0 18px rgba(0, 255, 0, 0.55);
+}
+
+.neon-button-inset:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 639px) {
+  .neon-field-shell {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.35rem;
+  }
+
+  .neon-field-inline {
+    padding: 0 0.65rem;
+  }
+
+  .neon-button-inset {
+    width: 100%;
+  }
+}
+
+.intro-glass-overlay {
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.intro-headline {
+  line-height: 1.35;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(0, 255, 0, 0.2);
+}
+
+.intro-continue {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.intro-continue:hover {
+  background: rgba(0, 255, 0, 0.25);
+  border-color: rgba(0, 255, 0, 0.7);
+  box-shadow: 0 0 18px rgba(0, 255, 0, 0.3);
+}
+
+.intro-continue:active {
   transform: scale(0.98);
 }

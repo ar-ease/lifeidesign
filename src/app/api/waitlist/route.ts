@@ -6,9 +6,13 @@ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(request: Request) {
   try {
     const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.WAITLIST_TO_EMAIL;
-    const fromEmail =
-      process.env.RESEND_FROM_EMAIL ?? "life-design <onboarding@resend.dev>";
+    const toEmail = process.env.WAITLIST_TO_EMAIL?.trim();
+    // Vercel env values are often pasted with wrapping quotes; strip them.
+    const fromEmail = (
+      process.env.RESEND_FROM_EMAIL ?? "life-design <onboarding@resend.dev>"
+    )
+      .trim()
+      .replace(/^['"]|['"]$/g, "");
 
     if (!apiKey) {
       return NextResponse.json(

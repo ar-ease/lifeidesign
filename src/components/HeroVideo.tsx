@@ -1,64 +1,78 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 
 const EPICENTER_VIDEO =
   "https://lidbucketnew.s3.ap-south-1.amazonaws.com/toolVideos/Epicenter%20Walk%20through%20(1)%20(1).mp4";
 
-export function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [muted, setMuted] = useState(false);
+export type HeroVideoHandle = {
+  playWithSound: () => void;
+};
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+type HeroVideoProps = {
+  showControls?: boolean;
+};
 
-    video.defaultMuted = false;
-    video.muted = false;
-    video.volume = 1;
-    void video.play().catch(() => {});
-  }, []);
+export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
+  function HeroVideo({ showControls = true }, ref) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [muted, setMuted] = useState(false);
 
-  function toggleMute() {
-    const video = videoRef.current;
-    if (!video) return;
+    useImperativeHandle(ref, () => ({
+      playWithSound() {
+        const video = videoRef.current;
+        if (!video) return;
 
-    const next = !muted;
-    video.muted = next;
-    setMuted(next);
+        video.defaultMuted = false;
+        video.muted = false;
+        video.volume = 1;
+        setMuted(false);
+        void video.play().catch(() => {});
+      },
+    }));
 
-    if (!next) {
-      video.volume = 1;
-      void video.play().catch(() => {});
+    function toggleMute() {
+      const video = videoRef.current;
+      if (!video) return;
+
+      const next = !muted;
+      video.muted = next;
+      setMuted(next);
+
+      if (!next) {
+        video.volume = 1;
+        void video.play().catch(() => {});
+      }
     }
-  }
 
-  return (
-    <>
-      <video
-        ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
-        autoPlay
-        loop
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-      >
-        <source src={EPICENTER_VIDEO} type="video/mp4" />
-      </video>
+    return (
+      <>
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover"
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src={EPICENTER_VIDEO} type="video/mp4" />
+        </video>
 
-      <button
-        type="button"
-        onClick={toggleMute}
-        aria-label={muted ? "Unmute video" : "Mute video"}
-        aria-pressed={muted}
-        className="neon-button absolute top-6 right-6 z-20 flex h-11 w-11 items-center justify-center sm:top-8 sm:right-8"
-      >
-        {muted ? <MuteIcon /> : <SoundIcon />}
-      </button>
-    </>
-  );
-}
+        {showControls ? (
+          <button
+            type="button"
+            onClick={toggleMute}
+            aria-label={muted ? "Unmute video" : "Mute video"}
+            aria-pressed={muted}
+            className="neon-button absolute top-6 right-6 z-20 flex h-11 w-11 items-center justify-center sm:top-8 sm:right-8"
+          >
+            {muted ? <MuteIcon /> : <SoundIcon />}
+          </button>
+        ) : null}
+      </>
+    );
+  },
+);
 
 function SoundIcon() {
   return (
