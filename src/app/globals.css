@@ -219,3 +219,49 @@ body {
 .intro-continue:active {
   transform: scale(0.98);
 }
+
+.video-play-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  border: none;
+  background: transparent;
+  color: var(--neon);
+  cursor: pointer;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 0, 0.55));
+  transition:
+    transform 0.15s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.video-play-resume:hover {
+  filter: drop-shadow(0 0 16px rgba(0, 255, 0, 0.85));
+  transform: scale(1.04);
+}
+
+.video-play-resume:active {
+  transform: scale(0.96);
+}
+
+.video-mute-control {
+  border: none;
+  background: transparent;
+  color: var(--neon);
+  cursor: pointer;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 0, 0.45));
+  transition:
+    transform 0.15s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.video-mute-control:hover {
+  filter: drop-shadow(0 0 14px rgba(0, 255, 0, 0.75));
+  transform: scale(1.06);
+}
+
+.video-mute-control:active {
+  transform: scale(0.96);
+}

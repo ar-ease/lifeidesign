@@ -2,7 +2,11 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { HeroVideo, type HeroVideoHandle } from "@/components/HeroVideo";
+import {
+  HeroVideo,
+  PlayTriangleIcon,
+  type HeroVideoHandle,
+} from "@/components/HeroVideo";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
 type Step = "intro" | "waitlist";
@@ -44,17 +48,20 @@ export function HomeExperience() {
       </header>
 
       {step === "intro" ? (
-        <div className="intro-content absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center">
-          <h1 className="intro-headline max-w-none whitespace-nowrap font-mono text-sm tracking-[0.08em] uppercase sm:text-xl md:text-2xl lg:text-3xl">
+        <div className="intro-content absolute inset-0 z-10">
+          <h1 className="intro-headline absolute top-[calc(50%-7.5rem)] left-1/2 w-full max-w-none -translate-x-1/2 px-6 text-center font-mono text-sm tracking-[0.08em] whitespace-nowrap uppercase sm:top-[calc(50%-8.5rem)] sm:text-xl md:text-2xl lg:text-3xl">
             design and gamify your life in a weekend.
           </h1>
-          <button
-            type="button"
-            onClick={handleContinue}
-            className="intro-continue mt-8 font-mono text-sm tracking-[0.16em] uppercase"
-          >
-            PLAY
-          </button>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <button
+              type="button"
+              onClick={handleContinue}
+              aria-label="Play"
+              className="video-play-resume"
+            >
+              <PlayTriangleIcon />
+            </button>
+          </div>
         </div>
       ) : (
         <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center px-6 pb-10 sm:pb-14">

@@ -17,6 +17,7 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
   function HeroVideo({ showControls = true }, ref) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const [muted, setMuted] = useState(false);
+    const [paused, setPaused] = useState(true);
 
     useImperativeHandle(ref, () => ({
       playWithSound() {
@@ -27,7 +28,10 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
         video.muted = false;
         video.volume = 1;
         setMuted(false);
-        void video.play().catch(() => {});
+        void video
+          .play()
+          .then(() => setPaused(false))
+          .catch(() => {});
       },
     }));
 
@@ -41,8 +45,27 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
 
       if (!next) {
         video.volume = 1;
-        void video.play().catch(() => {});
+        void video
+          .play()
+          .then(() => setPaused(false))
+          .catch(() => {});
       }
+    }
+
+    function pauseVideo() {
+      const video = videoRef.current;
+      if (!video || video.paused) return;
+      video.pause();
+      setPaused(true);
+    }
+
+    function resumeVideo() {
+      const video = videoRef.current;
+      if (!video) return;
+      void video
+        .play()
+        .then(() => setPaused(false))
+        .catch(() => {});
     }
 
     return (
@@ -54,9 +77,33 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
           playsInline
           preload="auto"
           aria-hidden="true"
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
         >
           <source src={EPICENTER_VIDEO} type="video/mp4" />
         </video>
+
+        {showControls && !paused ? (
+          <button
+            type="button"
+            onClick={pauseVideo}
+            aria-label="Pause video"
+            className="absolute inset-0 z-[5] cursor-pointer border-0 bg-transparent"
+          />
+        ) : null}
+
+        {showControls && paused ? (
+          <div className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center">
+            <button
+              type="button"
+              onClick={resumeVideo}
+              aria-label="Click to continue"
+              className="video-play-resume pointer-events-auto"
+            >
+              <PlayTriangleIcon />
+            </button>
+          </div>
+        ) : null}
 
         {showControls ? (
           <button
@@ -64,7 +111,7 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
             onClick={toggleMute}
             aria-label={muted ? "Unmute video" : "Mute video"}
             aria-pressed={muted}
-            className="neon-button absolute top-6 right-6 z-20 flex h-11 w-11 items-center justify-center sm:top-8 sm:right-8"
+            className="video-mute-control absolute top-6 right-6 z-20 flex h-11 w-11 items-center justify-center sm:top-8 sm:right-8"
           >
             {muted ? <MuteIcon /> : <SoundIcon />}
           </button>
@@ -73,6 +120,25 @@ export const HeroVideo = forwardRef<HeroVideoHandle, HeroVideoProps>(
     );
   },
 );
+
+export function PlayTriangleIcon() {
+  return (
+    <svg
+      width="88"
+      height="96"
+      viewBox="0 0 88 96"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M78 42.5c3.5 2 3.5 7 0 9L16 87.5c-3.5 2-8-.5-8-4.5V13c0-4 4.5-6.5 8-4.5l62 34z"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 function SoundIcon() {
   return (
